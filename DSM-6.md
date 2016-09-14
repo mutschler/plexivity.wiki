@@ -1,0 +1,3 @@
+When installing the SPK provided by SynoCommunity the user creation currently does not work correctly preventing plexivity from being started. Therefore you can install it manually OR if you know what you are doing ssh into your DS and manually add `plexivity:*:10933:0:99999:7:::` to your `/etc/shadows` file.
+
+**Warning** This should only be done if you understand what the above line does. There is the possibility that you damage your System!
