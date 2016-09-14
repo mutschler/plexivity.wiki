@@ -1,10 +1,8 @@
-When installing the SPK provided by SynoCommunity the user creation currently does not work correctly preventing plexivity from being started. Therefore you can install it manually OR if you know what you are doing ssh into your DS and manually add `plexivity:*:10933:0:99999:7:::` to your `/etc/shadows` file.
+DSM6 Introduced some new way of SPK user creation which currently isn't handled by the SPK provided by SynoCommunity. There are two ways of getting plexivity to work on a DSM 6 device.
 
-**Warning** This should only be done if you understand what the above line does. There is the possibility that you damage your System!
+## Manual installation (recommended):
 
-## Manual installation:
-
-NOTE: `${DATA_DIR}` should be the absolute path to where plexivity should store ALL data!
+NOTE: `${DATA_DIR}` should be the absolute path to where plexivity should store ALL data! When SynoCommunty fixes the user creation bug, this folder can be moved to `/usr/local/plexivity/var/` to restore everything you captured so far.
 
 1. Install the Python 2.x SPK from SynoCommunity
 2. Install the GIT SPK from SynoCommunity
@@ -15,3 +13,10 @@ NOTE: `${DATA_DIR}` should be the absolute path to where plexivity should store 
 7. start plexivity manually `PLEXIVITY_DATA=${DATA_DIR} ./env/bin/python plexivity.py --daemon`
 
 now you can access plexvitiy through your browser via NASIP:6060 and should be redirected to the setup page
+
+
+## SPK Fix (advanced users only):
+
+**Warning This should only be done if you understand what those changes do. There is the possibility that you damage your System!**
+
+When installing the SPK provided by SynoCommunity the user creation currently does not work correctly preventing plexivity from being started. Therefore you can install it manually OR if you know what you are doing ssh into your DS and manually add `plexivity:*:10933:0:99999:7:::` to your `/etc/shadows` file.
